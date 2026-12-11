@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-forest: #14532D;
+  --color-forest-hover: #0F3F22;
+  --color-forest-soft: #1E6B3C;
+  --color-bg: #FAF8F3;
+  --color-backdrop: #EFECE4;
+  --color-sage-50: #F2F6F1;
+  --color-sage-100: #E6EFE4;
+  --color-sage-200: #CEDEC9;
+  --color-surface: #FFFFFF;
+  --color-ink: #1A241E;
+  --color-ink-muted: #55645B;
+  --color-ink-subtle: #7A877F;
+  --color-accent: #C85A32;
+  --color-accent-hover: #B04A25;
+  --color-border: #E6E2D8;
+  --color-danger: #B43C2E;
+  --color-amber: #B46914;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-backdrop);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--color-backdrop);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+.shadow-card {
+  box-shadow: 0 4px 20px -2px rgba(20, 42, 28, 0.05), 0 1px 3px rgba(20, 42, 28, 0.04);
+}
+
+.shadow-float {
+  box-shadow: 0 12px 32px -6px rgba(20, 42, 28, 0.12), 0 2px 6px rgba(20, 42, 28, 0.04);
+}
+
+/* Hide horizontal scrollbars for clean date strip while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
