@@ -128,7 +128,7 @@ export const useCampusStore = create<CampusStoreState>()(
         if (existingPrns.includes(cleanPrn)) {
           return {
             ok: false,
-            error: 'This PRN is already registered with CampusCycle.',
+            error: 'This PRN is already registered with EcoKart.',
           };
         }
         const newStudent: StudentProfile = {
@@ -328,7 +328,7 @@ export const useCampusStore = create<CampusStoreState>()(
 
       adminLogin: (email, passcode) => {
         const ok =
-          email.trim().toLowerCase() === 'admin@sic.campuscycle.in' &&
+          email.trim().toLowerCase() === 'admin@sic.ecokart.in' &&
           passcode.trim() === 'sic-cycle-2026';
         if (ok) {
           set({ adminAuthenticated: true });
@@ -573,7 +573,7 @@ export const useCampusStore = create<CampusStoreState>()(
       },
     }),
     {
-      name: 'campuscycle-storage-v2',
+      name: 'ecokart-storage-v2',
       partialize: (state) => ({
         student: state.student,
         registeredPrns: state.registeredPrns,

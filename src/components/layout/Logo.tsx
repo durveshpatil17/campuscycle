@@ -15,7 +15,7 @@ export const Logo: React.FC<LogoProps> = ({ compact = false, className }) => {
       </span>
       <div className="flex flex-col leading-none">
         <span className="font-display text-[19px] font-medium tracking-tight text-ink">
-          CampusCycle
+          EcoKart
         </span>
         {!compact && (
           <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">

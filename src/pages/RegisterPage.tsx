@@ -224,13 +224,13 @@ export const RegisterPage: React.FC = () => {
                   Currently for campus students only.
                 </h1>
                 <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-muted">
-                  CampusCycle pickups are coordinated by student volunteers within
+                  EcoKart pickups are coordinated by student volunteers within
                   Symbiosis Infotech Campus (SCIT, SIIB, SCMHRD) right now. We
                   hope to welcome neighbouring campuses soon.
                 </p>
                 <div className="mt-6 flex flex-col gap-2.5">
                   <Button variant="primary" fullWidth onClick={() => navigate('/')}>
-                    Back to CampusCycle
+                    Back to EcoKart
                   </Button>
                   <Button
                     variant="ghost"

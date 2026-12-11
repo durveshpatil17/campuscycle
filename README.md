@@ -1,4 +1,4 @@
-# CampusCycle
+# EcoKart
 
 Mobile-first campus reuse and responsible-collection prototype for Symbiosis Infotech Campus (SCIT, SIIB, SCMHRD).
 
@@ -17,6 +17,6 @@ Open the local URL (typically `http://localhost:5173`) in your browser.
 
 - **Student portal (`/`)**: Register with any 8–14 digit PRN not already in the seeded list.
 - **Campus Team Portal (`/admin`)**:
-  - Email: `admin@sic.campuscycle.in`
+  - Email: `admin@sic.ecokart.in`
   - Passcode: `sic-cycle-2026`
 - **Reset demo data**: Available inside **Profile** (`/profile`).

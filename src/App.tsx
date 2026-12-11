@@ -15,20 +15,20 @@ import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function getPageTitle(pathname: string): string {
-  if (pathname === '/') return "CampusCycle — Don't discard. Let it circulate.";
-  if (pathname === '/register') return 'Register · CampusCycle';
-  if (pathname === '/home') return 'Home · CampusCycle';
-  if (pathname.startsWith('/request/item')) return 'Item Details · CampusCycle';
-  if (pathname.startsWith('/request/schedule')) return 'Schedule Pickup · CampusCycle';
-  if (pathname.startsWith('/request/review')) return 'Review Pickup · CampusCycle';
-  if (pathname.startsWith('/requests/')) return 'Request Details · CampusCycle';
-  if (pathname === '/requests') return 'My Requests · CampusCycle';
-  if (pathname === '/rewards') return 'Cycle Points · CampusCycle';
-  if (pathname === '/profile') return 'Profile · CampusCycle';
+  if (pathname === '/') return "EcoKart — Don't discard. Let it circulate.";
+  if (pathname === '/register') return 'Register · EcoKart';
+  if (pathname === '/home') return 'Home · EcoKart';
+  if (pathname.startsWith('/request/item')) return 'Item Details · EcoKart';
+  if (pathname.startsWith('/request/schedule')) return 'Schedule Pickup · EcoKart';
+  if (pathname.startsWith('/request/review')) return 'Review Pickup · EcoKart';
+  if (pathname.startsWith('/requests/')) return 'Request Details · EcoKart';
+  if (pathname === '/requests') return 'My Requests · EcoKart';
+  if (pathname === '/rewards') return 'Cycle Points · EcoKart';
+  if (pathname === '/profile') return 'Profile · EcoKart';
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    return 'Team Portal · CampusCycle';
+    return 'Team Portal · EcoKart';
   }
-  return 'Page Not Found · CampusCycle';
+  return 'Page Not Found · EcoKart';
 }
 
 function RouteTitle() {

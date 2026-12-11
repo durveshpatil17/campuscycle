@@ -38,7 +38,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
   // Keep localStorage synced across tabs so admin changes reflect immediately in student tab
   useEffect(() => {
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === 'campuscycle-storage-v2') {
+      if (e.key === 'ecokart-storage-v2') {
         useCampusStore.persist.rehydrate();
       }
     };
