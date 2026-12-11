@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { RouteGuard } from './components/RouteGuard';
 import { LandingPage } from './pages/LandingPage';
@@ -11,11 +12,38 @@ import { RequestsPage } from './pages/RequestsPage';
 import { RewardsPage } from './pages/RewardsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+function getPageTitle(pathname: string): string {
+  if (pathname === '/') return "CampusCycle — Don't discard. Let it circulate.";
+  if (pathname === '/register') return 'Register · CampusCycle';
+  if (pathname === '/home') return 'Home · CampusCycle';
+  if (pathname.startsWith('/request/item')) return 'Item Details · CampusCycle';
+  if (pathname.startsWith('/request/schedule')) return 'Schedule Pickup · CampusCycle';
+  if (pathname.startsWith('/request/review')) return 'Review Pickup · CampusCycle';
+  if (pathname.startsWith('/requests/')) return 'Request Details · CampusCycle';
+  if (pathname === '/requests') return 'My Requests · CampusCycle';
+  if (pathname === '/rewards') return 'Cycle Points · CampusCycle';
+  if (pathname === '/profile') return 'Profile · CampusCycle';
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return 'Team Portal · CampusCycle';
+  }
+  return 'Page Not Found · CampusCycle';
+}
+
+function RouteTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = getPageTitle(pathname);
+  }, [pathname]);
+  return null;
+}
 
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <RouteTitle />
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -65,6 +93,14 @@ export function App() {
             }
           />
           <Route
+            path="/requests/:id"
+            element={
+              <RouteGuard>
+                <RequestsPage />
+              </RouteGuard>
+            }
+          />
+          <Route
             path="/rewards"
             element={
               <RouteGuard>
@@ -82,7 +118,8 @@ export function App() {
           />
 
           <Route path="/admin" element={<AdminPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/admin/*" element={<AdminPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </MotionConfig>

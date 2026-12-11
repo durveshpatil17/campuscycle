@@ -11,7 +11,8 @@ export const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const location = useLocation();
 
   if (!student) {
-    return <Navigate to="/register" replace state={{ from: location.pathname }} />;
+    const intendedUrl = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to="/register" replace state={{ from: intendedUrl }} />;
   }
 
   return <>{children}</>;

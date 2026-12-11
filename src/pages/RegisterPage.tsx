@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Building2, Info } from 'lucide-react';
 import {
@@ -27,6 +27,9 @@ interface FormErrors {
 
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo =
+    (location.state as { from?: string } | null)?.from || '/home';
   const student = useCampusStore((s) => s.student);
   const registerStudent = useCampusStore((s) => s.registerStudent);
   const loginDemoStudent = useCampusStore((s) => s.loginDemoStudent);
@@ -51,8 +54,12 @@ export const RegisterPage: React.FC = () => {
             {student.institute} · {student.residence}
           </p>
           <div className="mt-6 w-full space-y-2.5">
-            <Button variant="primary" fullWidth onClick={() => navigate('/home')}>
-              Continue to Home
+            <Button
+              variant="primary"
+              fullWidth
+              onClick={() => navigate(returnTo, { replace: true })}
+            >
+              Continue
             </Button>
             <Button variant="ghost" fullWidth onClick={() => navigate('/')}>
               Back to Landing
@@ -189,7 +196,7 @@ export const RegisterPage: React.FC = () => {
                       fullWidth
                       onClick={() => {
                         loginDemoStudent();
-                        navigate('/home');
+                        navigate(returnTo, { replace: true });
                       }}
                     >
                       Use demo student (Ananya · 260 pts)
@@ -404,9 +411,9 @@ export const RegisterPage: React.FC = () => {
                   variant="accent"
                   size="lg"
                   fullWidth
-                  onClick={() => navigate('/home')}
+                  onClick={() => navigate(returnTo, { replace: true })}
                 >
-                  Continue to Home
+                  Continue
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </Button>
               </div>

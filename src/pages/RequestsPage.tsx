@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Calendar,
@@ -33,28 +33,33 @@ type TabKey = 'Active' | 'Completed' | 'Cancelled';
 
 export const RequestsPage: React.FC = () => {
   const navigate = useNavigate();
+  const { id: routeRequestId } = useParams<{ id?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const student = useCampusStore((s) => s.student);
   const requests = useCampusStore((s) => s.requests);
   const cancelRequest = useCampusStore((s) => s.cancelRequest);
 
   const [tab, setTab] = useState<TabKey>('Active');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(routeRequestId ?? null);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
 
   const openParam = searchParams.get('open');
+  const targetOpenId = routeRequestId || openParam;
+
   useEffect(() => {
-    if (openParam) {
-      const target = requests.find((r) => r.id === openParam);
+    if (targetOpenId) {
+      const target = requests.find((r) => r.id === targetOpenId);
       if (target) {
         if (target.status === 'Completed') setTab('Completed');
         else if (target.status === 'Cancelled') setTab('Cancelled');
         else setTab('Active');
       }
-      setSelectedId(openParam);
-      setSearchParams({}, { replace: true });
+      setSelectedId(targetOpenId);
+      if (openParam) {
+        setSearchParams({}, { replace: true });
+      }
     }
-  }, [openParam, requests, setSearchParams]);
+  }, [targetOpenId, openParam, requests, setSearchParams]);
 
   if (!student) return null;
 
@@ -208,7 +213,10 @@ export const RequestsPage: React.FC = () => {
       {/* Request Detail Sheet */}
       <Sheet
         open={Boolean(selectedRequest)}
-        onClose={() => setSelectedId(null)}
+        onClose={() => {
+          setSelectedId(null);
+          if (routeRequestId) navigate('/requests', { replace: true });
+        }}
         title={selectedRequest ? `Request ${selectedRequest.id}` : undefined}
         subtitle={
           selectedRequest
