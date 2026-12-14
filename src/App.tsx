@@ -15,20 +15,20 @@ import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function getPageTitle(pathname: string): string {
-  if (pathname === '/') return "EcoKart — Don't discard. Let it circulate.";
-  if (pathname === '/register') return 'Register · EcoKart';
-  if (pathname === '/home') return 'Home · EcoKart';
-  if (pathname.startsWith('/request/item')) return 'Item Details · EcoKart';
-  if (pathname.startsWith('/request/schedule')) return 'Schedule Pickup · EcoKart';
-  if (pathname.startsWith('/request/review')) return 'Review Pickup · EcoKart';
-  if (pathname.startsWith('/requests/')) return 'Request Details · EcoKart';
-  if (pathname === '/requests') return 'My Requests · EcoKart';
-  if (pathname === '/rewards') return 'Cycle Points · EcoKart';
-  if (pathname === '/profile') return 'Profile · EcoKart';
+  if (pathname === '/') return "Punarchakra — Don't discard. Let it circulate.";
+  if (pathname === '/register') return 'Register · Punarchakra';
+  if (pathname === '/home') return 'Home · Punarchakra';
+  if (pathname.startsWith('/request/item')) return 'Item Details · Punarchakra';
+  if (pathname.startsWith('/request/schedule')) return 'Schedule Pickup · Punarchakra';
+  if (pathname.startsWith('/request/review')) return 'Review Pickup · Punarchakra';
+  if (pathname.startsWith('/requests/')) return 'Request Details · Punarchakra';
+  if (pathname === '/requests') return 'My Requests · Punarchakra';
+  if (pathname === '/rewards') return 'Cycle Points · Punarchakra';
+  if (pathname === '/profile') return 'Profile · Punarchakra';
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    return 'Team Portal · EcoKart';
+    return 'Team Portal · Punarchakra';
   }
-  return 'Page Not Found · EcoKart';
+  return 'Page Not Found · Punarchakra';
 }
 
 function RouteTitle() {

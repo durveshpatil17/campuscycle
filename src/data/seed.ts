@@ -279,7 +279,7 @@ export const REWARDS_CATALOG: RewardCatalogItem[] = [
 ];
 
 export const ADMIN_DEMO_CREDENTIALS = {
-  email: 'admin@sic.ecokart.in',
+  email: 'admin@sic.punarchakra.in',
   passcode: 'sic-cycle-2026',
 };
 

@@ -113,7 +113,7 @@ export const LandingPage: React.FC = () => {
             </h1>
 
             <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
-              EcoKart is Symbiosis Infotech Campus&apos;s request-based pickup
+              Punarchakra is Symbiosis Infotech Campus&apos;s request-based pickup
               service. Schedule a doorstep or gate collection in under a minute.
             </p>
 
@@ -236,7 +236,7 @@ export const LandingPage: React.FC = () => {
           <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
             Every semester, batches graduate and move out of Cherry Blossom,
             Gerbera, Frangipani, and Dahlia hostels leaving behind good textbooks,
-            kettles, and clothes. EcoKart keeps those essentials circulating
+            kettles, and clothes. Punarchakra keeps those essentials circulating
             within our Hinjewadi campus community instead of going to waste.
           </p>
           <div className="mt-4">
